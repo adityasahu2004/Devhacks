@@ -1,0 +1,443 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to space theme colors with dark blues, purples, and yellow accents */
+  --background: #0a0a1a; /* Deep space dark */
+  --foreground: #ffffff; /* White text */
+  --card: #1a1a2e; /* Dark blue card background */
+  --card-foreground: #ffffff; /* White card text */
+  --popover: #1a1a2e; /* Dark blue popover */
+  --popover-foreground: #ffffff; /* White popover text */
+  --primary: #2d1b69; /* Deep purple primary */
+  --primary-foreground: #ffffff; /* White primary text */
+  --secondary: #ffcc00; /* Yellow glow accent */
+  --secondary-foreground: #0a0a1a; /* Dark text on yellow */
+  --muted: #16213e; /* Muted dark blue */
+  --muted-foreground: #a0a9c0; /* Light gray muted text */
+  --accent: #ffcc00; /* Yellow glow accent */
+  --accent-foreground: #0a0a1a; /* Dark text on yellow */
+  --destructive: #ff4757; /* Red for errors */
+  --destructive-foreground: #ffffff; /* White destructive text */
+  --border: #2d3748; /* Dark gray border */
+  --input: #1a1a2e; /* Dark blue input background */
+  --ring: #ffcc00; /* Yellow glow focus ring */
+  --chart-1: #ffcc00; /* Yellow */
+  --chart-2: #4c6ef5; /* Blue */
+  --chart-3: #845ec2; /* Purple */
+  --chart-4: #ff6b9d; /* Pink */
+  --chart-5: #51cf66; /* Green */
+  --radius: 0.75rem; /* Slightly more rounded for space feel */
+  --sidebar: #0a0a1a; /* Deep space sidebar */
+  --sidebar-foreground: #ffffff; /* White sidebar text */
+  --sidebar-primary: #ffcc00; /* Yellow sidebar primary */
+  --sidebar-primary-foreground: #0a0a1a; /* Dark sidebar primary text */
+  --sidebar-accent: #1a1a2e; /* Dark blue sidebar accent */
+  --sidebar-accent-foreground: #ffffff; /* White sidebar accent text */
+  --sidebar-border: #2d3748; /* Dark gray sidebar border */
+  --sidebar-ring: #ffcc00; /* Yellow sidebar ring */
+}
+
+.dark {
+  /* Dark mode uses same space theme colors */
+  --background: #0a0a1a;
+  --foreground: #ffffff;
+  --card: #1a1a2e;
+  --card-foreground: #ffffff;
+  --popover: #1a1a2e;
+  --popover-foreground: #ffffff;
+  --primary: #2d1b69;
+  --primary-foreground: #ffffff;
+  --secondary: #ffcc00;
+  --secondary-foreground: #0a0a1a;
+  --muted: #16213e;
+  --muted-foreground: #a0a9c0;
+  --accent: #ffcc00;
+  --accent-foreground: #0a0a1a;
+  --destructive: #ff4757;
+  --destructive-foreground: #ffffff;
+  --border: #2d3748;
+  --input: #1a1a2e;
+  --ring: #ffcc00;
+  --chart-1: #ffcc00;
+  --chart-2: #4c6ef5;
+  --chart-3: #845ec2;
+  --chart-4: #ff6b9d;
+  --chart-5: #51cf66;
+  --sidebar: #0a0a1a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffcc00;
+  --sidebar-primary-foreground: #0a0a1a;
+  --sidebar-accent: #1a1a2e;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2d3748;
+  --sidebar-ring: #ffcc00;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  /* Explicit base reset and sensible defaults instead of Tailwind @apply so
+     this file works even when Tailwind's @apply isn't available at build-time. */
+  * {
+    box-sizing: border-box;
+    /* keep a sensible default border color driven by theme variables */
+    border-color: var(--color-border);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Added custom space-themed animations and glow effects */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px #ffcc00, 0 0 10px #ffcc00, 0 0 15px #ffcc00;
+  }
+  50% {
+    box-shadow: 0 0 10px #ffcc00, 0 0 20px #ffcc00, 0 0 30px #ffcc00;
+  }
+}
+
+/* Added missing animations for galaxy home page */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zoom-in {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(3);
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(50px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(50px) rotate(-360deg);
+  }
+}
+
+@keyframes gradient-radial {
+  0% {
+    background: radial-gradient(circle, rgba(255, 204, 0, 0.3) 0%, transparent 70%);
+  }
+  50% {
+    background: radial-gradient(circle, rgba(255, 204, 0, 0.5) 0%, transparent 70%);
+  }
+  100% {
+    background: radial-gradient(circle, rgba(255, 204, 0, 0.3) 0%, transparent 70%);
+  }
+}
+
+/* Added missing animations for galaxy expansion and orbital effects */
+@keyframes galaxy-expand {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  from {
+    transform: rotate(360deg) translateX(30px) rotate(-360deg);
+  }
+  to {
+    transform: rotate(0deg) translateX(30px) rotate(0deg);
+  }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.twinkle-animation {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+.glow-effect {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.text-glow {
+  text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffcc00, 0 0 30px #ffcc00;
+}
+
+/* Added utility classes for new animations */
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-zoom-in {
+  animation: zoom-in 1s ease-in-out forwards;
+}
+
+.animate-orbit {
+  animation: orbit 10s linear infinite;
+}
+
+/* Added utility classes for new galaxy animations */
+.animate-galaxy-expand {
+  animation: galaxy-expand 0.8s ease-out forwards;
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 12s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-reverse 15s linear infinite;
+}
+
+/* Added space background gradients */
+.bg-space {
+  background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #2d1b69 100%);
+}
+
+.bg-space-dark {
+  background: #0a0a1a;
+}
+
+.bg-space-medium {
+  background: #1a1a2e;
+}
+
+.bg-gradient-radial {
+  background: radial-gradient(circle, var(--tw-gradient-stops));
+}
+
+/* Added scrollbar hiding utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Viewport / safe-area fixes to avoid content clipping (mobile browser address bar / toolbars)
+   Use dynamic viewport units (dvh/dvw) and safe-area insets so full-bleed canvases and
+   fixed-position elements don't get cut off behind browser chrome. */
+html, body, #__next {
+  height: 100%;
+  min-height: 100dvh;
+}
+
+:root {
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  /* respect device safe areas (iOS notch / mobile toolbars) */
+  padding-top: var(--safe-area-inset-top);
+  padding-bottom: var(--safe-area-inset-bottom);
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+/* Override Tailwind's `min-h-screen` (which uses 100vh) to prefer dynamic viewport height
+   that avoids address-bar clipping on mobile browsers. */
+.min-h-screen {
+  min-height: 100dvh !important;
+}
+
+/* Ensure fixed header/nav does not overlap page content */
+nav, .site-nav, header {
+  padding-top: calc(var(--safe-area-inset-top) + 0.5rem);
+  padding-bottom: 0.5rem;
+}
+
+main {
+  /* offset top by nav height + safe area to avoid content being hidden behind fixed nav */
+  padding-top: calc(3.5rem + var(--safe-area-inset-top));
+  padding-bottom: calc(3.5rem + var(--safe-area-inset-bottom));
+}
+
+/* Specific handling for the app's fixed nav (top) and floating bottom buttons */
+.fixed.top-0 {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  padding-top: var(--safe-area-inset-top);
+}
+
+.fixed.bottom-0 {
+  padding-bottom: var(--safe-area-inset-bottom);
+}
+
+/* Quiz / Practice styles */
+.practice-root {
+  align-items: stretch;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.practice-root .card {
+  background-color: var(--card);
+}
+
+.practice-root .p-6 {
+  padding: 1.5rem;
+}
+
+.practice-root h2 {
+  color: var(--foreground);
+}
+
+.practice-root .w-6.h-6.rounded-full {
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+}
+
+/* Option buttons: larger tap targets, clear correct/incorrect states */
+.practice-root .btn-option {
+  width: 100%;
+  text-align: left;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.practice-root .btn-option:focus {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+}
+
+.practice-root .btn-option.correct {
+  border-color: rgba(34,197,94,0.8);
+  background: rgba(34,197,94,0.08);
+}
+
+.practice-root .btn-option.incorrect {
+  border-color: rgba(239,68,68,0.9);
+  background: rgba(239,68,68,0.06);
+}
+
+/* Ensure the astronaut/climber side doesn't overflow on small screens */
+.practice-root .w-80 {
+  min-width: 18rem;
+}
+
+@media (max-width: 900px) {
+  .practice-root {
+    flex-direction: column-reverse;
+    padding: calc(1rem + var(--safe-area-inset-bottom));
+  }
+
+  .practice-root .w-80 {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+
+  .practice-root .max-w-2xl {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Practice complete adjustments */
+.practice-complete-root .card {
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+/* Utility classes used by buttons in practice components for consistency */
+.practice-root .btn-option .w-6 {
+  flex: 0 0 auto;
+}
+

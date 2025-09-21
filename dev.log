@@ -1,0 +1,29 @@
+
+> my-v0-project@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.16
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 830ms
+ ○ Compiling / ...
+ ✓ Compiled / in 2.3s (1728 modules)
+ ⨯ TypeError: Cannot read properties of undefined (reading 'S')
+    at __webpack_require__ (/Users/adityaprakashsahu/Downloads/v0-gamified-planner-app-main 4/.next/server/webpack-runtime.js:33:42)
+    at eval (./components/friends-tab.tsx:9:76)
+    at (ssr)/./components/friends-tab.tsx (/Users/adityaprakashsahu/Downloads/v0-gamified-planner-app-main 4/.next/server/app/page.js:140:1)
+    at __webpack_require__ (/Users/adityaprakashsahu/Downloads/v0-gamified-planner-app-main 4/.next/server/webpack-runtime.js:33:42)
+    at eval (./app/page.tsx:12:81)
+    at (ssr)/./app/page.tsx (/Users/adityaprakashsahu/Downloads/v0-gamified-planner-app-main 4/.next/server/app/page.js:107:1)
+    at Object.__webpack_require__ [as require] (/Users/adityaprakashsahu/Downloads/v0-gamified-planner-app-main 4/.next/server/webpack-runtime.js:33:42)
+digest: "1269112875"
+ HEAD / 500 in 2518ms
+ ✓ Compiled in 208ms (1728 modules)
+ ✓ Compiled in 204ms (1728 modules)
+ ✓ Compiled in 139ms (1728 modules)
+ ✓ Compiled in 152ms (1722 modules)
+ ✓ Compiled in 75ms (871 modules)
+ ✓ Compiled in 129ms (871 modules)
+ ✓ Compiled in 119ms (871 modules)
+[?25h
